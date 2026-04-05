@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<HBox alignment ="CENTER" spacing="20.0" style="-fx-font-family: 'Comic Sans MS'; -fx-background-color: #2b2b2b; -fx-text-fill: white" fx:controller="com.example.accountabilitytrackergui.HelloController" xmlns:fx="http://javafx.com/fxml;">
+    <VBox alignment="TOP_CENTER" spacing="10.0" style="-fx-border-color: gray; -fx-border-width: 1; -fx-padding: 10; -fx-border-radius:10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS" fx:id = "projectColumn">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        </padding>
+        <Label text="Project" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true; -fx-background-color: #f0e68c"/>
+        <Button text="Add project" onAction="#onAddProject" style="-fx-font-size: 15"/>
+    </VBox>
+    <VBox alignment="TOP_CENTER" spacing="10.0" style="-fx-border-color: gray; -fx-border-width: 1; -fx-padding: 10; -fx-border-radius:10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS" fx:id="sessionColumn">
+        <Label text="Session" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true; -fx-background-color: #87ceeb"/>
+    </VBox>
+
+    <VBox alignment="TOP_CENTER" spacing="10.0" style="-fx-border-color: gray; -fx-border-width: 1; -fx-padding: 10; -fx-border-radius:10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS" fx:id="descriptorColumn">
+        <Label text="Descriptor" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true; -fx-background-color: #90ee90"/>
+    </VBox>
+</HBox>
