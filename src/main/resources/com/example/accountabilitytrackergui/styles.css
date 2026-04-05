@@ -1,0 +1,38 @@
+.root {
+    -fx-font-family: 'Comic Sans MS';
+    -fx-background-color: #2b2b2b;
+}
+.label {
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+}
+.button {
+    -fx-font-size: 14;
+    -fx-background-radius: 5;
+    -fx-padding: 5 10;
+}
+.column-header {
+    -fx-text-fill: black;
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+.project-label {
+    -fx-text-fill: white;
+    -fx-font-size: 15;
+}
+.session-label {
+    -fx-text-fill: white;
+    -fx-font-size: 18;
+}
+.session-status {
+    -fx-text-fill: white;
+    -fx-font-size: 16;
+}
+.session-highlight{
+    -fx-font-size: 16;
+    -fx-background-color: #87ceeb;
+}
+.detail-text {
+    -fx-text-fill: white;
+}

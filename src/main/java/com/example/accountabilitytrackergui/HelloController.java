@@ -43,7 +43,7 @@ public class HelloController {
             Project project = new Project(name,time);
             projectTracker.addProject(project);
             Label projectLabel = new Label(name);
-            projectLabel.setStyle("-fx-text-fill: white; -fx-font-size: 15;");
+            projectLabel.getStyleClass().add("project-label");
             projectLabel.setOnMouseClicked(event -> showSession(project));
             projectColumn.getChildren().add(projectLabel);
             dialog.close();
@@ -58,16 +58,17 @@ public class HelloController {
     protected void showSession(Project project) {
         sessionColumn.getChildren().clear();
         Label header = new Label("Session");
-        header.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true; -fx-background-color: #87ceeb");
+        header.getStyleClass().add("column-header");
+        header.setStyle("-fx-background-color: #87ceeb");
         sessionColumn.getChildren().add(header);
         if(project.getSessions().isEmpty()) {
             Label sessionLabel = new Label("No sessions found. Please add a session first.");
-            sessionLabel.setStyle("-fx-font-size: 18; -fx-text-fill: white;");
+            sessionLabel.getStyleClass().add("session-label");
             sessionColumn.getChildren().add(sessionLabel);
         } else {
             for(Session session : project.getSessions()) {
                 Label sessionLabel = new Label( session.getShortDescription() +  " - " + session.getDuration() + " s.");
-                sessionLabel.setStyle("-fx-font-size: 18; -fx-text-fill: white;");
+                sessionLabel.getStyleClass().add("session-label");
                 sessionLabel.setOnMouseClicked(event -> showDetails(session));
                 sessionColumn.getChildren().add(sessionLabel);
             }
@@ -79,7 +80,7 @@ public class HelloController {
             currentSession = new Session();
             project.addSession(currentSession);
             Label sessionInProgress = new Label("Session In Progress");
-            sessionInProgress.setStyle("-fx-text-fill: white; -fx-font-size: 16;");
+            sessionInProgress.getStyleClass().add("session-status");
             sessionColumn.getChildren().add(sessionInProgress);
             Button endSession = new Button("End Session");
             sessionColumn.getChildren().add(endSession);
@@ -104,7 +105,7 @@ public class HelloController {
                     sessionColumn.getChildren().remove(endSession);
                     long sessionDuration = currentSession.getDuration();
                     Label sessionDescAndDuration = new Label(userShortDesc + " - " + sessionDuration + "s.");
-                    sessionDescAndDuration.setStyle("-fx-font-size: 16; -fx-background-color: #87ceeb;");
+                    sessionDescAndDuration.getStyleClass().add("session-highlight");
                     sessionDescAndDuration.setWrapText(true);
                     Session finishedSession = currentSession;
                     sessionDescAndDuration.setOnMouseClicked(event2 -> showDetails(finishedSession));
@@ -121,12 +122,12 @@ public class HelloController {
     protected void showDetails(Session session) {
         descriptorColumn.getChildren().clear();
         Label headerTitle = new Label("Descriptor");
-        headerTitle.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true; -fx-background-color: #90ee90");
+        headerTitle.getStyleClass().add("detail-text");
         Label headerMessage = new Label("Here's what you did this session:");
-        headerMessage.setStyle("-fx-text-fill: white;");
+        headerMessage.getStyleClass().add("detail-text");
         Label longDesc = new Label(session.getLongDescription());
         longDesc.setWrapText(true);
-        longDesc.setStyle("-fx-text-fill: white;");
+        longDesc.getStyleClass().add("detail-text");
         descriptorColumn.getChildren().addAll(headerTitle, headerMessage, longDesc);
     }
 
@@ -141,7 +142,7 @@ public class HelloController {
             for (Project project : loadedProjects) {
                 projectTracker.addProject(project);
                 Label projectName = new Label(project.getName());
-                projectName.setStyle("-fx-text-fill: white; -fx-font-size: 15;");
+                projectName.getStyleClass().add("project-label");
                 projectName.setOnMouseClicked(event -> showSession(project));
                 projectColumn.getChildren().add(projectName);
             }
