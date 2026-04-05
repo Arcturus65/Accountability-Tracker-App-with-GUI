@@ -10,14 +10,14 @@ public class DataLoader {
         String line;
         Project currentProject = null;
         while ((line = reader.readLine()) != null) {
-            if (line.startsWith("PROJECT:")) {
-                String[] parts = line.split(":");
+            if (line.startsWith("PROJECT|")) {
+                String[] parts = line.split("\\|");
                 currentProject = new Project(parts[1], Long.parseLong(parts[2]));
                 projects.add(currentProject);
             }
-            else if (line.startsWith("SESSION:")) {
-                String[] parts = line.split(":");
-                Session currentSession = new Session(parts[1], parts[2], Long.parseLong(parts[2]));
+            else if (line.startsWith("SESSION|")) {
+                String[] parts = line.split("\\|");
+                Session currentSession = new Session(parts[1], parts[2], Long.parseLong(parts[3]));
                 currentProject.addSession(currentSession);
             }
         }

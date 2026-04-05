@@ -6,11 +6,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import static java.lang.Long.parseLong;
+
+import java.io.IOException;
+import java.util.ArrayList;
 
 
 public class HelloController {
-    private ProjectTracker projectTracker = new ProjectTracker();
+    private final ProjectTracker projectTracker = new ProjectTracker();
     private Session currentSession = null;
     @FXML
     private VBox projectColumn;
@@ -101,8 +103,9 @@ public class HelloController {
                     sessionColumn.getChildren().remove(sessionInProgress);
                     sessionColumn.getChildren().remove(endSession);
                     long sessionDuration = currentSession.getDuration();
-                    Label sessionDescAndDuration = new Label("Session Description: " + userShortDesc + " Duration: " + sessionDuration + "s.");
+                    Label sessionDescAndDuration = new Label(userShortDesc + " - " + sessionDuration + "s.");
                     sessionDescAndDuration.setStyle("-fx-font-size: 16; -fx-background-color: #87ceeb;");
+                    sessionDescAndDuration.setWrapText(true);
                     Session finishedSession = currentSession;
                     sessionDescAndDuration.setOnMouseClicked(event2 -> showDetails(finishedSession));
                     sessionColumn.getChildren().add(sessionDescAndDuration);
@@ -122,8 +125,29 @@ public class HelloController {
         Label headerMessage = new Label("Here's what you did this session:");
         headerMessage.setStyle("-fx-text-fill: white;");
         Label longDesc = new Label(session.getLongDescription());
+        longDesc.setWrapText(true);
         longDesc.setStyle("-fx-text-fill: white;");
         descriptorColumn.getChildren().addAll(headerTitle, headerMessage, longDesc);
+    }
+
+    public ProjectTracker getProjectTracker() {
+        return projectTracker;
+    }
+
+    @FXML
+    public void initialize() throws IOException {
+        try {
+            ArrayList<Project> loadedProjects = DataLoader.loadProjects();
+            for (Project project : loadedProjects) {
+                projectTracker.addProject(project);
+                Label projectName = new Label(project.getName());
+                projectName.setStyle("-fx-text-fill: white; -fx-font-size: 15;");
+                projectName.setOnMouseClicked(event -> showSession(project));
+                projectColumn.getChildren().add(projectName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
 

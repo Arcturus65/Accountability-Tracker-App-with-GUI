@@ -14,5 +14,13 @@ public class HelloApplication extends Application {
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
+        HelloController controller = fxmlLoader.getController();
+        stage.setOnCloseRequest(e -> {
+            try {
+                DataSaver.projectWriter(controller.getProjectTracker());
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        });
     }
 }

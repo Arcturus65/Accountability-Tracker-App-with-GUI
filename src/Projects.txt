@@ -1,0 +1,4 @@
+PROJECT|Accountability Tracker GUI|20
+SESSION|Prompt adjustment for conditional of displaying session|Conditional statements added for checking whether or not the Sessions arraylist in Project class is empty. If it is, it prompts the user to add sessions; if not, the sessions available for said projects are labeled and displayed on the Sessions column.|10
+SESSION|End Session button styling|Styling End Session button for better viewing and to avoid contrasting with background color|7
+
