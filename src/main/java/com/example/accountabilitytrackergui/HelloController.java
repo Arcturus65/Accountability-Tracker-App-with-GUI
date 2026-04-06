@@ -57,7 +57,7 @@ public class HelloController {
 
     protected void showSession(Project project) {
         sessionColumn.getChildren().clear();
-        Label header = new Label("Session");
+        Label header = new Label("SESSION");
         header.getStyleClass().add("column-header");
         header.setStyle("-fx-background-color: #87ceeb");
         sessionColumn.getChildren().add(header);
@@ -69,6 +69,7 @@ public class HelloController {
             for(Session session : project.getSessions()) {
                 Label sessionLabel = new Label( session.getShortDescription() +  " - " + session.getDuration() + " s.");
                 sessionLabel.getStyleClass().add("session-label");
+                sessionLabel.setWrapText(true);
                 sessionLabel.setOnMouseClicked(event -> showDetails(session));
                 sessionColumn.getChildren().add(sessionLabel);
             }
@@ -121,8 +122,9 @@ public class HelloController {
 
     protected void showDetails(Session session) {
         descriptorColumn.getChildren().clear();
-        Label headerTitle = new Label("Descriptor");
-        headerTitle.getStyleClass().add("detail-text");
+        Label headerTitle = new Label("DESCRIPTOR");
+        headerTitle.getStyleClass().add("column-header");
+        headerTitle.setStyle("-fx-background-color: #90ee90");
         Label headerMessage = new Label("Here's what you did this session:");
         headerMessage.getStyleClass().add("detail-text");
         Label longDesc = new Label(session.getLongDescription());
